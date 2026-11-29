@@ -117,7 +117,6 @@ export const InnerVoiceModal = ({ selectedProject }: { selectedProject: Project 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             <div className="relative w-full aspect-square bg-neutral-950/80 border border-[#99cce6]/20 hover:border-[#99cce6]/60 rounded-2xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-500 shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=600&auto=format&fit=crop" alt="InnerVoice Background" className="absolute inset-0 w-full h-full object-cover opacity-30 grayscale mix-blend-screen" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
               <div className="z-10 text-center flex flex-col items-center gap-4 p-8">
                   <div className="w-16 h-16 bg-[#99cce6]/10 rounded-full flex items-center justify-center border border-[#99cce6]/30">

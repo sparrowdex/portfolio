@@ -34,6 +34,9 @@ const SPECS: Spec[] = [
   { n: 5, side: 'right', pct: 3, top: 30, w: 48, r: 46 }, // spindle
 ];
 
+/** Phones keep just these few (one big piece and a small one on each side), or the beach turns to clutter. */
+const ON_PHONES = new Set([7, 4, 11, 6, 2]);
+
 const transformOf = (s: Shell) => `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) rotate(${s.rot.toFixed(1)}deg)`;
 
 class BeachEngine {
@@ -172,6 +175,8 @@ class BeachEngine {
     if (s.y < this.geo.seaHeight - 30) {
       // in the water: let it float
       s.mode = 'float';
+      // phones: the messenger covers most of the sea, so it floats in the open strip just above the sand
+      if (window.matchMedia('(max-width: 640px)').matches) s.y = Math.max(s.y, this.geo.seaHeight - 150);
       s.t = 0;
       s.vx = Math.max(-60, Math.min(60, d.vx * 0.15));
       e.currentTarget.classList.add('is-floating');
@@ -209,7 +214,7 @@ export function BeachShells({ top, height, seaHeight, sandTop }: { top: number; 
   return (
     <div ref={(el) => engine.setLayer(el)} className="absolute left-0 right-0" style={{ top, height }}>
       {ready && (
-        <p className="beach-hint" style={{ top: sandTop + 190 }}>
+        <p className="beach-hint" style={{ top: sandTop - 34 }}>
           psst… throw a shell in the sea ✦
         </p>
       )}
@@ -221,7 +226,7 @@ export function BeachShells({ top, height, seaHeight, sandTop }: { top: number; 
           src={`/images/beach/shell-${s.n}.webp`}
           alt=""
           draggable={false}
-          className="beach-shell"
+          className={`beach-shell ${ON_PHONES.has(s.n) ? '' : 'is-extra'}`}
           style={{ width: s.w, visibility: ready ? 'visible' : 'hidden' }}
           onPointerDown={(e) => engine.down(i, e)}
           onPointerMove={engine.move}

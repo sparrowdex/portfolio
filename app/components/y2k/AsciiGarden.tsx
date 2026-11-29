@@ -36,7 +36,7 @@ type Area = {
 
 const s = (name: string, ...used: number[]): Skill => ({ name, used });
 
-// Project ids match app/data/projects.ts (1 Photobooth · 2 Inner Voice · 3 Diecast · 4 Armatrix · 5 Flowers · 6 SpiceVault · 7 Timeless)
+// Project ids match app/data/projects.ts (1 Photobooth · 2 Inner Voice · 3 Diecast · 4 Weld planner · 5 Flowers · 6 SpiceVault · 7 Timeless · 8 CRM)
 const AREAS: Area[] = [
   {
     label: 'Frontend',
@@ -46,7 +46,7 @@ const AREAS: Area[] = [
     kind: 'tulip',
     blurb: 'Interfaces that feel good to touch, from a live store to tiny toys.',
     petals: ['#ffd6e6', '#ff6f9f', '#b0103f'],
-    skills: [s('React', 2, 4, 5, 6, 7), s('Next.js', 2, 3), s('TypeScript', 3), s('Tailwind CSS', 3), s('Responsive UI'), s('Design systems')],
+    skills: [s('React', 1, 2, 3, 4, 5, 6, 7, 8), s('Next.js', 2, 3, 4, 8), s('TypeScript', 2, 3, 4, 8), s('Tailwind CSS', 1, 2, 3), s('Responsive UI'), s('Design systems')],
   },
   {
     label: '3D & WebGL',
@@ -56,7 +56,7 @@ const AREAS: Area[] = [
     kind: 'daisy',
     blurb: 'Scenes you can blow on, tap and watch bloom.',
     petals: ['#ffffff', '#dfe9ff', '#7fa6ff'],
-    skills: [s('Three.js', 5), s('React Three Fiber', 5, 7), s('GLSL shaders', 4, 5, 7), s('Procedural meshes', 5), s('Particle physics', 7)],
+    skills: [s('Three.js', 4, 5, 7), s('React Three Fiber', 5, 7), s('GLSL shaders', 5, 7), s('Procedural meshes', 5), s('3D simulation', 4), s('Particle physics', 7)],
   },
   {
     label: 'Backend',
@@ -67,8 +67,8 @@ const AREAS: Area[] = [
     blurb: 'The parts nobody sees, built so they never break.',
     petals: ['#fff3a8', '#ffd23f', '#d99a00'],
     skills: [
-      s('Node.js', 6), s('PostgreSQL (Neon)', 3), s('Prisma ORM', 3), s('Docker', 3), s('FastAPI', 4), s('Webhooks', 3),
-      s('MySQL', 6), s('Firebase', 5), s('ML recommendations', 6), s('Python'), s('Express'), s('REST APIs'),
+      s('Node.js', 6), s('PostgreSQL (Neon)', 3, 8), s('Prisma ORM', 3, 8), s('Docker', 3), s('FastAPI'), s('Webhooks', 3),
+      s('MySQL', 6), s('Firebase', 2, 5), s('ML recommendations', 6), s('Gemini API', 2, 8), s('Python'), s('Express'), s('REST APIs'),
     ],
   },
   {
@@ -79,7 +79,7 @@ const AREAS: Area[] = [
     kind: 'lily',
     blurb: 'Mic, motion and canvas tricks that make people smile.',
     petals: ['#f4ebff', '#c09cff', '#6a2cd6'],
-    skills: [s('Web Audio API', 2, 5, 7), s('Mic-reactive motion', 5, 7), s('GSAP', 1), s('HTML5 Canvas', 1), s('Framer Motion', 4), s('p5.js', 1)],
+    skills: [s('Web Audio API', 2, 5, 7), s('Mic-reactive motion', 5, 7), s('GSAP', 1), s('HTML5 Canvas', 1), s('Framer Motion'), s('p5.js', 1)],
   },
   {
     label: 'Product',
@@ -89,7 +89,7 @@ const AREAS: Area[] = [
     kind: 'rose',
     blurb: 'Running a real store: payments, shipping and the roadmap.',
     petals: ['#ffd9c2', '#ff8a4c', '#a8410f'],
-    skills: [s('Installable PWA', 3), s('Push notifications', 3), s('Zero-trust payments', 3), s('Logistics webhooks', 3), s('Tech roadmap', 3)],
+    skills: [s('Installable PWA', 3, 8), s('Push notifications', 3, 8), s('Zero-trust payments', 3), s('Logistics webhooks', 3), s('Sales tooling', 8), s('Tech roadmap', 3)],
   },
 ];
 
@@ -381,10 +381,10 @@ function JarKnob({ kind, c }: { kind: Kind; c: [string, string, string] }) {
             <path d="M16 25 C 21 26 24 23 25 20 C 21 20 18 22 16 25 Z" fill="#4f9a3c" />
             <path d="M7 12 C 7 19 11 23 16 23 C 21 23 25 19 25 12 C 22 15 19 16 16 16 C 13 16 10 15 7 12 Z" fill={c[2]} />
             <path d="M9 11 C 9 17 12 20.5 16 20.5 C 20 20.5 23 17 23 11 C 20.5 13.5 18.5 14.3 16 14.3 C 13.5 14.3 11.5 13.5 9 11 Z" fill={c[1]} />
-            <path d="M11 9 C 11 4 14 2 16 2 C 18 2 21 4 21 9 C 21 13 18.6 15 16 15 C 13.4 15 11 13 11 9 Z" fill={c[1]} />
-            <path d="M16 3 C 14 5 13.6 8 15 10 C 16.6 12 19.6 11 20 8.5" fill="none" strokeWidth="1.1" />
-            <path d="M12 9.5 C 13 12.5 16 13.6 18.8 12.4" fill="none" strokeWidth="0.9" />
-            <path d="M12.5 5 C 13 4 14 3.4 15 3.2" stroke={c[0]} strokeWidth="1" fill="none" />
+            <path d="M11.5 12 C 11 8 13 4.5 16.5 2 C 19.5 4.5 21 8 20.5 12 C 19.5 14.5 17.8 15 16 15 C 14.2 15 12.5 14.5 11.5 12 Z" fill={c[1]} />
+            <path d="M16.5 2.5 C 15.5 6 16 10 19.6 12.6" fill="none" strokeWidth="1.1" />
+            <path d="M12.2 11.5 C 13.5 13.6 16 14 18.6 13" fill="none" strokeWidth="0.9" />
+            <path d="M13.2 6.5 C 13.8 5 14.8 3.8 15.8 3.2" stroke={c[0]} strokeWidth="1" fill="none" />
           </>
         )}
       </g>
@@ -476,7 +476,9 @@ export function AsciiGarden() {
       const font = Math.max(5.5, Math.min(8.5, w / 34));
       const cw = font * 0.62;
       const ch = font * 1.08;
-      const dpr = Math.min(2, window.devicePixelRatio || 1) * ZOOM;
+      // only wide screens scale a picked jar up 1.6×; phones barely grow it, so skip the extra pixels
+      const grow = window.matchMedia('(min-width: 1280px)').matches ? ZOOM : 1.1;
+      const dpr = Math.min(2, window.devicePixelRatio || 1) * grow;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       viewsRef.current[i] = { w, h, font, cw, ch, cols: Math.ceil(w / cw), rows: Math.ceil(h / ch) };
@@ -487,6 +489,20 @@ export function AsciiGarden() {
     const ro = new ResizeObserver(fitAll);
     canvasRefs.current.forEach((c) => c && ro.observe(c));
     return () => ro.disconnect();
+  }, []);
+
+  // On phones the jars sit in a strip you swipe; only the ones in view get drawn.
+  const shownRef = useRef<boolean[]>(AREAS.map(() => true));
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const i = canvasRefs.current.indexOf(e.target as HTMLCanvasElement);
+        if (i >= 0) shownRef.current[i] = e.isIntersecting;
+      });
+      dirtyRef.current = true;
+    });
+    canvasRefs.current.forEach((c) => c && io.observe(c));
+    return () => io.disconnect();
   }, []);
 
   // One animation loop for all five jars, only while they're on screen.
@@ -521,7 +537,7 @@ export function AsciiGarden() {
         const v = viewsRef.current[i];
         const canvas = canvasRefs.current[i];
         const out = canvas?.getContext('2d');
-        if (!v || !canvas || !out) return;
+        if (!v || !canvas || !out || !shownRef.current[i]) return;
         if (cells.width !== v.cols || cells.height !== v.rows) {
           cells.width = v.cols;
           cells.height = v.rows;
@@ -539,10 +555,12 @@ export function AsciiGarden() {
   }, [live, plantedAt]);
 
   const shelfRef = useRef<HTMLDivElement>(null);
+  const belowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (picked === null) return;
     const onDown = (e: PointerEvent) => {
-      if (!shelfRef.current?.contains(e.target as Node)) {
+      const t = e.target as Node;
+      if (!shelfRef.current?.contains(t) && !belowRef.current?.contains(t)) {
         setPicked(null);
         stopPlantSong();
       }
@@ -554,12 +572,21 @@ export function AsciiGarden() {
   // stop the plant's song if the garden goes away
   useEffect(() => stopPlantSong, []);
 
-  const pick = (i: number) => {
+  const pick = (i: number, jar: HTMLElement) => {
     if (picked === i) {
       stopPlantSong();
       return setPicked(null);
     }
     setPicked(i);
+    // phones: centre the jar in the strip, then bring its packet (shown under the strip) into view
+    if (!window.matchMedia('(min-width: 1280px)').matches) {
+      const shelf = shelfRef.current;
+      if (shelf && shelf.scrollWidth > shelf.clientWidth) {
+        const slot = jar.closest('.garden-slot') as HTMLElement | null;
+        if (slot) shelf.scrollTo({ left: slot.offsetLeft + slot.offsetWidth / 2 - shelf.clientWidth / 2, behavior: 'smooth' });
+      }
+      requestAnimationFrame(() => belowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    }
     // each flower "sings": a generative melody from a simulated biodata signal (utils/plantSong.ts)
     playPlantSong(AREAS[i].kind);
   };
@@ -583,7 +610,7 @@ export function AsciiGarden() {
                 type="button"
                 aria-pressed={on}
                 aria-label={`${a.label}: look closer at the ${a.kind}`}
-                onClick={() => pick(i)}
+                onClick={(e) => pick(i, e.currentTarget)}
                 className="garden-jar relative w-full"
                 style={{ '--glow': a.petals[1] } as React.CSSProperties}
               >
@@ -618,7 +645,7 @@ export function AsciiGarden() {
 
       {/* phones and tablets: the packet sits under the shelf */}
       {picked !== null && (
-        <div className="garden-packet-below mt-6 max-w-sm mx-auto">
+        <div ref={belowRef} className="garden-packet-below mt-6 max-w-sm mx-auto scroll-mb-6">
           <SeedPacket key={picked} a={AREAS[picked]} i={picked} />
         </div>
       )}
@@ -628,6 +655,7 @@ export function AsciiGarden() {
           className="font-pixel text-xl leading-tight text-ink/75"
           title="the melodies are inspired by plant biodata music: electrodes on real leaves turn a plant's tiny electrical changes into notes"
         >
+          <span className="md:hidden">swipe through the jars ✦ </span>
           the more projects use a skill, the wider it blooms · tap a jar to hear it sing ♪
         </p>
         <div className="flex flex-wrap justify-center gap-2">

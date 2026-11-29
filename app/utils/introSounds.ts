@@ -7,10 +7,11 @@ import { retroAudio } from './retroAudio';
  *   1 Photobooth   shutter + flash whine, the strip printing, a "say cheese" chime
  *   2 Inner Voice  a Tamagotchi waking up: chirpy beeps, a heart pop, a happy trill
  *   3 Diecast      five start-light beeps over an idling engine, lights out, a car roaring past left to right
- *   4 Armatrix     digital rain blips, glitches, then a chord as the wordmark locks in
+ *   4 Weld planner arc crackle and sparks along the seam, then a low chord as the weld finishes
  *   5 Flowers      a rising chime as the stem grows, a glitter burst, a soft bell
  *   6 SpiceVault   microwave hum, keypad countdown beeps, DING
  *   7 Timeless     a snow globe rattling, then music-box notes as the snow settles
+ *   8 CRM          three soft hops across the pipeline, then a bright "deal won" arpeggio
  */
 
 type Ctx = { ctx: AudioContext; bus: GainNode; t0: number };
@@ -152,18 +153,11 @@ const SCENES: Record<number, (c: Ctx) => void> = {
     car.stop(t + 1.05);
     noise(c, 1.4, 0.8, { vol: 0.12, filter: 'bandpass', freq: 1200, q: 0.6, attack: 0.3 }); // the rush of air
   },
-  // 4 · Armatrix
+  // 4 · Weld Seam Planner
   4: (c) => {
-    for (let i = 0; i < 26; i++) {
-      const at = Math.random() * 1.6;
-      tone(c, at, 1200 + Math.floor(Math.random() * 8) * 220, 0.04, { type: 'square', vol: 0.025, pan: Math.random() * 1.6 - 0.8 });
-    }
-    // glitches as the wordmark flickers in
-    [1.1, 1.2, 1.32].forEach((at) => {
-      for (let k = 0; k < 4; k++) tone(c, at + k * 0.018, 200 + Math.random() * 2000, 0.02, { type: 'square', vol: 0.05 });
-    });
-    // locked in: a cool, wide chord
-    [220, 329.6, 440, 659.3].forEach((f, i) => tone(c, 1.45, f, 1, { type: 'triangle', vol: 0.07, attack: 0.02, pan: (i - 1.5) / 2 }));
+    noise(c, 1.5, 0.2, { vol: 0.07, filter: 'bandpass', freq: 3200, q: 1.2, attack: 0.05 }); // the arc's crackle
+    for (let i = 0; i < 18; i++) tone(c, 0.25 + Math.random() * 1.4, 2400 + Math.random() * 3000, 0.03, { type: 'square', vol: 0.02, pan: Math.random() * 1.6 - 0.8 }); // sparks
+    [196, 293.7, 392].forEach((f, i) => tone(c, 1.65, f, 0.9, { type: 'triangle', vol: 0.08, attack: 0.01, pan: (i - 1) / 2 })); // weld done
   },
   // 5 · Flowers for Beloved
   5: (c) => {
@@ -189,6 +183,11 @@ const SCENES: Record<number, (c: Ctx) => void> = {
     const notes = [1318.5, 1568, 1760, 1568, 2093, 1760];
     notes.forEach((f, i) => tone(c, 0.95 + i * 0.22, f, 0.9, { type: 'sine', vol: 0.08, attack: 0.003 }));
     noise(c, 0.9, 1.4, { vol: 0.03, filter: 'highpass', freq: 7000, attack: 0.4 }); // sleigh-bell shimmer
+  },
+  // 8 · The Diecast Store CRM
+  8: (c) => {
+    [0.25, 0.75, 1.2].forEach((at) => noise(c, at, 0.05, { vol: 0.18, freq: 1400, q: 1.5 })); // the card hops a column
+    [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone(c, 1.6 + i * 0.07, f, 0.5, { type: 'triangle', vol: 0.08 })); // deal won
   },
 };
 

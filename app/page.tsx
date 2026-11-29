@@ -154,16 +154,16 @@ export default function Home() {
             <Sparkle size={24} delay={0.8} color="#7fe3ff" className="absolute bottom-4 -left-6 lg:left-2" />
           </h1>
 
-          <p className="font-pixel text-2xl sm:text-3xl mt-5 text-ink/90 flex flex-wrap justify-center lg:justify-start gap-x-2.5">
+          <p className="font-pixel text-2xl sm:text-3xl mt-5 text-ink/90 flex flex-col items-center sm:flex-row sm:flex-wrap justify-center lg:justify-start gap-x-2.5">
             <span className="whitespace-nowrap">full-stack dev</span>
-            <span className="text-hotpink">✦</span>
+            <span className="hidden sm:inline text-hotpink">✦</span>
             <span className="whitespace-nowrap">creative technologist</span>
-            <span className="text-hotpink">✦</span>
+            <span className="hidden sm:inline text-hotpink">✦</span>
             <span className="whitespace-nowrap">co-founder &amp; CTO</span>
           </p>
           <p className="mt-3 text-base sm:text-lg text-ink/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            I build and run The Diecast Store, a live e-commerce PWA, as its co-founder &amp; CTO. On the side I make WebGL
-            toys you can blow on, tap and play.
+            I build and run The Diecast Store, a live e-commerce PWA. On the side I make WebGL toys you can blow on, tap and
+            play.
           </p>
           {/* the proof, readable in one glance */}
           <ul className="mt-4 flex flex-wrap gap-2 justify-center lg:justify-start font-pixel text-lg leading-none">
@@ -208,7 +208,7 @@ export default function Home() {
             </div>
           </div>
           {/* …and as a tidy row below it on smaller screens */}
-          <div className="lg:hidden flex flex-wrap justify-center gap-2 mt-5 max-w-md">
+          <div className="hidden sm:flex lg:hidden flex-wrap justify-center gap-2 mt-5 max-w-md">
             {STICKERS.map((t) => (
               <span
                 key={t.label}
@@ -226,7 +226,7 @@ export default function Home() {
         <Marquee
           className="font-pixel text-2xl py-1.5"
           items={[
-            'now playing: 7 projects on CD',
+            'now playing: 8 projects on CD',
             'co-founder & CTO @ the diecast store',
             'b.tech CSE @ SRM · CGPA 9.05',
             'open to freelance, remote & flexible roles',
@@ -295,12 +295,12 @@ export default function Home() {
 
       {/* ── CONTACT: INSTANT MESSENGER ── */}
       {/* empty space here lets clicks through to the shells on the beach below; only the content catches them */}
-      <section data-anim id="contact" className="relative z-10 max-w-2xl mx-auto px-4 py-16 scroll-mt-16 pointer-events-none [&>*]:pointer-events-auto">
+      <section data-anim id="contact" className="relative z-10 max-w-2xl mx-auto px-4 pt-16 pb-40 sm:pb-16 scroll-mt-16 pointer-events-none [&>*]:pointer-events-auto">
         <SectionTitle kicker="let's connect" title="Say Hi!" />
         <MessengerWindow />
       </section>
 
-      <footer className="relative z-10 max-w-4xl mx-auto px-4 pb-56 pt-6 pointer-events-none">
+      <footer className="relative z-10 max-w-4xl mx-auto px-20 sm:px-4 pt-56 pb-6 sm:pb-8 pointer-events-none">
         <p className="font-pixel text-lg text-ink/70 text-center">
           made with Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Web Audio API
         </p>

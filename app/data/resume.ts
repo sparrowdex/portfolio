@@ -38,7 +38,7 @@ export const RESUME = {
         'Joined as **Co-Founder & CTO** in July 2026 after building the platform as its freelance lead developer; own the product, technology roadmap and infrastructure.',
         'Architected a fully functional, serverless full-stack e-commerce platform tailored for diecast hobbyists using Next.js, TypeScript, and Prisma.',
         'Engineered a premium, responsive UI with fluid animations, and integrated production payment and shipping gateways (Razorpay/Shiprocket).',
-        'Shipped it as an installable PWA with push notifications; grown to **100+ users** and **~1.2k site visits a month**, peaking at **325 visitors in a single day**.',
+        'Launched it officially in **July 2026** as an installable PWA with push notifications; grown to **100+ users** and **2k+ site visits a month**, peaking at **325 visitors in a single day**.',
         "Lead the brand's creative direction with final say on the company name, logo, first product-launch packaging and marketing; also support key client deals alongside our sales co-founder.",
       ],
     },

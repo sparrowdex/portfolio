@@ -39,7 +39,7 @@ export const PhotoboothModal = ({ selectedProject }: { selectedProject: Project 
                   VISIT PINKPHOTOBOOTH.APP
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                 </a>
-                <a href="https://github.com/sparrowdex/photobooth-web/releases/download/v1.0.3/photobooth-v3.apk" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-[#ff66b2] text-[#ff66b2] font-bold text-xs tracking-widest hover:bg-[#ff66b2]/10 transition-all duration-300 w-max">
+                <a href="https://github.com/sparrowdex/photobooth-web/releases/latest" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-[#ff66b2] text-[#ff66b2] font-bold text-xs tracking-widest hover:bg-[#ff66b2]/10 transition-all duration-300 w-max">
                   DOWNLOAD ANDROID APK
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                 </a>
@@ -66,17 +66,6 @@ export const PhotoboothModal = ({ selectedProject }: { selectedProject: Project 
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* Slide 2: The Main Video/Demo */}
-      <ScrollReveal>
-        <div className="md:min-h-[80vh] flex flex-col justify-center gap-6">
-          <h3 className="text-3xl md:text-4xl tracking-wide text-[#ff66b2] font-serif italic capitalize mb-6">The Demo</h3>
-          <div className="relative w-full aspect-video bg-neutral-950/80 border border-[#ff66b2]/20 hover:border-[#ff66b2]/60 rounded-2xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-500 shadow-2xl">
-            <img src="/images/photobooth/photobooth-gif.gif" alt="Photobooth demo" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
           </div>
         </div>
       </ScrollReveal>

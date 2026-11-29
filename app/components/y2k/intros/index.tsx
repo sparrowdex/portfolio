@@ -128,36 +128,40 @@ function DiecastIntro({ accent }: IntroProps) {
   );
 }
 
-/* 4 · Armatrix: code rain resolves into the wordmark */
-function ArmatrixIntro({ accent }: IntroProps) {
-  const cols = 16;
-  const glyphs = 'アイウ01エオカ10キクケ0コサシ1スセソ';
+/* 4 · Weld Seam Planner: a glowing bead runs along an L-bracket seam while sparks fly */
+function WeldPlannerIntro({ accent }: IntroProps) {
   return (
-    <div className="absolute inset-0 bg-black/60">
-      <div className="absolute inset-0 flex justify-between px-[2%] overflow-hidden">
-        {Array.from({ length: cols }).map((_, i) => (
-          <div
+    <div className="absolute inset-0 bg-[#17120f]">
+      <svg viewBox="0 0 200 120" className="absolute inset-0 w-full h-full" aria-hidden>
+        {/* the bracket: a base plate and an upright, drawn in outline */}
+        <path d="M30 92 L110 108 L178 80 L98 66 Z" fill="none" stroke="#efe6d8" strokeOpacity="0.35" strokeWidth="1" />
+        <path d="M98 66 L98 20 L178 34 L178 80" fill="none" stroke="#efe6d8" strokeOpacity="0.35" strokeWidth="1" />
+        {/* the seam, welded left to right */}
+        <path
+          d="M98 66 L178 80"
+          fill="none"
+          stroke={accent}
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          pathLength={100}
+          style={{ strokeDasharray: 100, filter: `drop-shadow(0 0 4px ${accent})`, animation: 'intro-weld 1.5s ease-in-out 0.2s both' }}
+        />
+      </svg>
+      {/* sparks thrown off the arc as it travels */}
+      <div className="absolute inset-0" style={{ animation: 'intro-arc-travel 1.5s ease-in-out 0.2s both' }} aria-hidden>
+        {Array.from({ length: 9 }).map((_, i) => (
+          <span
             key={i}
-            className="font-pixel text-base leading-[1.05] flex flex-col"
+            className="absolute w-1 h-1 rounded-full bg-[#ffd27a]"
             style={{
-              color: accent,
-              opacity: 0.35 + ((i * 37) % 60) / 100,
-              animation: `intro-rain ${0.9 + ((i * 13) % 7) / 10}s linear ${-((i * 0.17) % 1)}s infinite`,
-            }}
-          >
-            {Array.from({ length: 14 }).map((__, j) => (
-              <span key={j}>{glyphs[(i * 5 + j * 3) % glyphs.length]}</span>
-            ))}
-          </div>
+              left: 0,
+              top: 0,
+              '--dx': `${-14 + ((i * 29) % 30)}px`,
+              '--dy': `${-10 - ((i * 17) % 18)}px`,
+              animation: `intro-spark 0.42s ease-out ${(i % 5) * 0.08}s infinite`,
+            } as React.CSSProperties}
+          />
         ))}
-      </div>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <p
-          className="font-pixel text-4xl sm:text-5xl tracking-[0.2em] px-4 py-1 bg-black border-2"
-          style={{ borderColor: accent, color: accent, animation: 'intro-glitch-in 2s steps(1) both' }}
-        >
-          ARMATRIX
-        </p>
       </div>
     </div>
   );
@@ -318,12 +322,46 @@ function TimelessIntro({ accent }: IntroProps) {
   );
 }
 
+/* 8 · The Diecast Store CRM: a deal card hops across the pipeline into "won" */
+function CrmIntro({ accent }: IntroProps) {
+  const cols = ['NEW', 'CALLED', 'DEMO', 'WON'];
+  return (
+    <div className="absolute inset-0 bg-[#09090b] flex items-center justify-center">
+      <div className="relative grid grid-cols-4 gap-2 w-[86%] h-[62%]">
+        {cols.map((c, i) => (
+          <div key={c} className="rounded-md border border-white/15 bg-white/[0.03] flex flex-col items-center pt-1.5">
+            <span className="font-pixel text-sm sm:text-base tracking-widest" style={{ color: i === 3 ? accent : '#a1a1aa' }}>
+              {c}
+            </span>
+          </div>
+        ))}
+        {/* the deal: one column per hop */}
+        <div
+          className="absolute top-[34%] left-0 w-[calc(25%-6px)] px-1"
+          style={{ animation: 'intro-deal-hop 1.9s steps(1) both' }}
+          aria-hidden
+        >
+          <div className="rounded bg-white text-black font-pixel text-xs sm:text-sm leading-tight px-1.5 py-1 shadow-[0_4px_0_rgba(255,255,255,0.2)]">
+            bulk order
+            <br />
+            gifting ✦
+          </div>
+        </div>
+      </div>
+      <Caption delay={1.7}>
+        <span style={{ color: accent }}>deal won ✓</span>
+      </Caption>
+    </div>
+  );
+}
+
 export const INTROS: Record<number, React.ComponentType<IntroProps>> = {
   1: PhotoboothIntro,
   2: InnerVoiceIntro,
   3: DiecastIntro,
-  4: ArmatrixIntro,
+  4: WeldPlannerIntro,
   5: FlowersIntro,
   6: SpiceVaultIntro,
   7: TimelessIntro,
+  8: CrmIntro,
 };

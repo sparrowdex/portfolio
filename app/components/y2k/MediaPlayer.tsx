@@ -15,19 +15,21 @@ import type { ProjectLink } from '../../types/project';
 import { PhotoboothModal } from '../ProjectModals/PhotoboothModal';
 import { InnerVoiceModal } from '../ProjectModals/InnerVoiceModal';
 import { DiecastModal } from '../ProjectModals/DiecastModal';
-import { ArmatrixModal } from '../ProjectModals/ArmatrixModal';
+import { WeldPlannerModal } from '../ProjectModals/WeldPlannerModal';
 import { FlowersModal } from '../ProjectModals/FlowersModal';
 import { SpiceVaultModal } from '../ProjectModals/SpiceVaultModal';
 import { TimelessModal } from '../ProjectModals/TimelessModal';
+import { CrmModal } from '../ProjectModals/CrmModal';
 
 const SHOWCASES: Record<number, React.ComponentType<{ selectedProject: Project }>> = {
   1: PhotoboothModal,
   2: InnerVoiceModal,
   3: DiecastModal,
-  4: ArmatrixModal,
+  4: WeldPlannerModal,
   5: FlowersModal,
   6: SpiceVaultModal,
   7: TimelessModal,
+  8: CrmModal,
 };
 
 interface MediaPlayerProps {

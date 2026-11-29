@@ -113,7 +113,6 @@ export const SpiceVaultModal = ({ selectedProject }: { selectedProject: Project 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             <div className="relative w-full aspect-square bg-neutral-950/80 border hover:border-opacity-60 border-opacity-20 rounded-2xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-500 shadow-2xl" style={{ borderColor: selectedProject.colors[2] }}>
-              <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=600&auto=format&fit=crop" alt="SpiceVault Background" className="absolute inset-0 w-full h-full object-cover opacity-30 grayscale mix-blend-screen" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
               <div className="z-10 text-center flex flex-col items-center gap-4 p-8">
                   <div className="w-16 h-16 rounded-full flex items-center justify-center border" style={{ backgroundColor: `${selectedProject.colors[2]}1A`, borderColor: `${selectedProject.colors[2]}4D` }}>

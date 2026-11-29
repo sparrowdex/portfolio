@@ -4,6 +4,14 @@ export interface ProjectLink {
   href: string;
 }
 
+/** A real screenshot of the live project, shown at the top of its showcase. */
+export interface ProjectScreen {
+  src: string;
+  alt: string;
+  device: 'desktop' | 'phone';
+  caption?: string;
+}
+
 export interface Project {
   id: number;
   title: string;
@@ -24,4 +32,6 @@ export interface Project {
   logoBg?: string;
   /** Live site / repo / download links shown in the liner notes. */
   links?: ProjectLink[];
+  /** Screenshots of the live project (desktop and phone). */
+  screens?: ProjectScreen[];
 }

@@ -15,25 +15,26 @@ import { PROJECTS_DATA } from '../data/projects';
 type Entry = { projectId: string; question: string; tags: string[]; answer: string };
 const ENTRIES = KB as Entry[];
 
-export type ProjectKey = 'photobooth' | 'innervoice' | 'diecast' | 'armatrix' | 'flowers' | 'spicevault' | 'timeless';
+export type ProjectKey = 'photobooth' | 'innervoice' | 'diecast' | 'weldplanner' | 'flowers' | 'spicevault' | 'timeless' | 'crm';
 
 const PROJECT_ALIASES: Record<ProjectKey, string[]> = {
   photobooth: ['photobooth', 'photo booth', 'photo strip', 'camera app', 'pink photobooth'],
-  innervoice: ['inner voice', 'innervoice', 'mental health', 'wellness', 'journaling', 'trusted friends'],
+  innervoice: ['inner voice', 'innervoice', 'mental health', 'wellness', 'emotional support', 'ai companion', 'trusted friends'],
   diecast: ['diecast', 'die cast', 'diecast store', 'the diecast store', 'scale model', 'f1 store', 'ecommerce', 'e commerce', 'cto', 'co founder', 'cofounder'],
-  armatrix: ['armatrix', 'team page', 'robotic arm', 'robot arm'],
+  weldplanner: ['weld', 'welding', 'weld planner', 'weld seam planner', 'seam planner', 'armatrix', 'robot arm', 'robotic arm', 'snake arm', 'stl', 'take home'],
   flowers: ['flowers', 'flower', 'beloved', 'bouquet', 'botanical', 'garden'],
   spicevault: ['spicevault', 'spice vault', 'spice', 'recipe', 'recipes', 'culinary', 'food app'],
   timeless: ['timeless', 'snow globe', 'snowglobe', 'christmas', 'hackathon', 'ghosts of christmas', 'winter'],
+  crm: ['crm', 'diecast crm', 'diecast store crm', 'the diecast store crm', 'sales crm', 'sales pipeline', 'sales tool', 'corporate gifting', 'call notes'],
 };
 
 const PROJECT_ID_BY_KEY: Record<ProjectKey, number> = {
-  photobooth: 1, innervoice: 2, diecast: 3, armatrix: 4, flowers: 5, spicevault: 6, timeless: 7,
+  photobooth: 1, innervoice: 2, diecast: 3, weldplanner: 4, flowers: 5, spicevault: 6, timeless: 7, crm: 8,
 };
 
 export const PROJECT_NAMES: Record<ProjectKey, string> = {
-  photobooth: 'Photobooth', innervoice: 'Inner Voice', diecast: 'The Diecast Store', armatrix: 'Armatrix',
-  flowers: 'Flowers for Beloved', spicevault: 'SpiceVault', timeless: 'Timeless',
+  photobooth: 'Photobooth', innervoice: 'Inner Voice', diecast: 'The Diecast Store', weldplanner: 'Weld Seam Planner',
+  flowers: 'Flowers for Beloved', spicevault: 'SpiceVault', timeless: 'Timeless', crm: 'The Diecast Store CRM',
 };
 
 const STOP = new Set(
@@ -212,7 +213,7 @@ export function answer(query: string, context: ProjectKey | null): Reply {
   }
 
   return {
-    text: "Hmm, no signal for that one 📵 Try asking about a project (e.g. 'Armatrix challenges'), her skills, experience, or how to contact her.",
+    text: "Hmm, no signal for that one 📵 Try asking about a project (e.g. 'Photobooth challenges'), her skills, experience, or how to contact her.",
     context,
     suggestions: GENERAL_SUGGESTIONS,
   };

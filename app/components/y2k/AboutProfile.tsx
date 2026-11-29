@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { PROFILE } from '../../data/profile';
 import { useBirthday } from '../../utils/birthday';
@@ -120,8 +121,11 @@ const BLOCK_MESSAGES = [
   'ok fine, blocked. (just kidding, refresh and see) ✦',
 ];
 
-function FriendActions({ toast }: { toast: (msg: string) => void }) {
+function FriendActions({ toast, store }: { toast: (msg: string) => void; store?: EdStore }) {
   const [blockCount, setBlockCount] = useState(0);
+  // inside the editor, replies print in the terminal panel below instead of a pop-up
+  const print = (lines: TermLine[]) => store?.set((st) => ({ ...st, lines: [...st.lines, ...lines].slice(-60) }));
+  const say = store ? (text: string) => print([{ t: text, kind: 'hi' }]) : toast;
   const actions: { icon: string; label: string; onClick: () => void }[] = [
     {
       icon: '✉',
@@ -143,8 +147,8 @@ function FriendActions({ toast }: { toast: (msg: string) => void }) {
       label: 'Share',
       onClick: () => {
         navigator.clipboard?.writeText(window.location.origin).then(
-          () => toast('profile link copied ✦ send it to your bestie'),
-          () => toast(window.location.origin),
+          () => say('profile link copied ✦ send it to your bestie'),
+          () => say(window.location.origin),
         );
       },
     },
@@ -152,11 +156,47 @@ function FriendActions({ toast }: { toast: (msg: string) => void }) {
       icon: '⛔',
       label: 'Block',
       onClick: () => {
-        toast(BLOCK_MESSAGES[blockCount % BLOCK_MESSAGES.length]);
+        say(BLOCK_MESSAGES[blockCount % BLOCK_MESSAGES.length]);
         setBlockCount((c) => c + 1);
       },
     },
   ];
+  if (store) {
+    const OPENING: Record<string, string> = {
+      Message: 'scrolling you down to my messenger ✉',
+      'Add friend': 'opening my linkedin in a new tab ➕',
+      IM: 'ringing my phone 💬',
+    };
+    const NOTE: Record<string, string> = {
+      Message: 'say hi',
+      'Add friend': 'linkedin',
+      IM: 'text my phone',
+      Share: 'copy my link',
+      Block: 'try it',
+    };
+    return (
+      <div className="ed-cmds">
+        {actions.map((a) => {
+          const cmd = `./${a.label.toLowerCase().replace(' ', '-')}`;
+          return (
+            <button
+              type="button"
+              key={a.label}
+              className="ed-cmd"
+              onClick={() => {
+                retroAudio.playHover();
+                print([{ t: `PS C:\\Users\\sreeja> ${cmd}`, kind: 'in' }, ...(OPENING[a.label] ? [{ t: OPENING[a.label], kind: 'ok' as const }] : [])]);
+                a.onClick();
+              }}
+            >
+              <span className="ed-kw">$</span> {cmd} <span className="ed-com">{`# ${NOTE[a.label]}`}</span>
+            </button>
+          );
+        })}
+        <p className="ed-com ed-cmd-out">{'# tap one ↑ · it runs in the terminal below'}</p>
+      </div>
+    );
+  }
   return (
     <p className="nb-hand text-[22px] leading-tight text-[#c2006f]">
       {actions.map((a, i) => (
@@ -745,15 +785,29 @@ function pressKey(store: EdStore, k: string) {
 function Terminal({ store }: { store: EdStore }) {
   const { st } = store;
   const logRef = useRef<HTMLDivElement>(null);
+  // like VS Code's panel: maximise it over the editor, or put it back
+  const [max, setMax] = useState(false);
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [st.lines]);
+  }, [st.lines, max]);
   return (
-    <div className="ed-term-panel">
+    <div className={`ed-term-panel ${max ? 'is-max' : ''}`}>
       <div className="ed-term-h">
         <span className="is-on">TERMINAL</span>
         <span>{st.quiz ? 'quiz.ps1' : 'powershell'}</span>
         <span className="ed-term-tip">↑ ↓ history · scroll to read back</span>
+        <button
+          type="button"
+          className="ed-term-max"
+          onClick={() => setMax((m) => !m)}
+          aria-pressed={max}
+          aria-label={max ? 'Restore panel size' : 'Maximize panel size'}
+          title={max ? 'Restore panel size' : 'Maximize panel size'}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+            {max ? <path d="M4 6l4 4 4-4" /> : <path d="M4 10l4-4 4 4" />}
+          </svg>
+        </button>
       </div>
       {/* the log scrolls on its own (wheel, trackpad or a finger); the page doesn't steal it */}
       <div ref={logRef} className="ed-term-log" onWheel={(e) => e.stopPropagation()}>
@@ -815,7 +869,7 @@ function Editor({
         <span className="ed-appicon" aria-hidden>
           ✿
         </span>
-        <span>about-me — sreeja</span>
+        <span className="ed-title">about-me — sreeja</span>
         <button type="button" className="ed-zoom" onClick={onZoom}>
           {zoomed ? '⤡ back to laptop' : '⤢ read up close'}
         </button>
@@ -877,15 +931,13 @@ function Editor({
             {file.name === 'say-hi.sh' && (
               <div className="ed-term">
                 <p>
-                  <span className="ed-kw">$</span> echo &quot;working on something fun, or need a hand with a build?&quot;
+                  <span className="ed-kw">$</span>{' '}echo &quot;working on something fun, or need a hand with a build?&quot;
                 </p>
                 <p className="ed-str">I&apos;d love to hear about it ♡</p>
                 <p className="mt-2">
                   <span className="ed-kw">$</span> mail <span className="ed-str">{PROFILE.email}</span>
                 </p>
-                <div className="ed-actions">
-                  <FriendActions toast={toast} />
-                </div>
+                <FriendActions toast={toast} store={store} />
               </div>
             )}
             {file.name === 'birthday.md' && <BirthdayCake store={store} />}
@@ -1003,6 +1055,11 @@ function LaptopAbout() {
   const [win, setWin] = useState<'open' | 'min' | 'closed'>('open');
   const winTo = (w: 'min' | 'closed') => {
     setZoom(false);
+    // phones have no room for her desktop: the window buttons just shut the laptop
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      if (open) toggle();
+      return;
+    }
     setWin(w);
   };
   const [lit, setLit] = useState<string | null>(null);
@@ -1067,6 +1124,8 @@ function LaptopAbout() {
     if (!next) setZoom(false);
     if (next) playLaptopOpen();
     else playLaptopClose();
+    // on a phone the laptop's screen is far too small to read: once the lid is up, it comes out full screen
+    if (next && window.matchMedia('(max-width: 640px)').matches) window.setTimeout(() => setZoom(true), 900);
     setMusicBoxOpen(next && musicOn);
   };
 
@@ -1103,17 +1162,19 @@ function LaptopAbout() {
         </div>
       </div>
       {won && <Confetti />}
-      {zoom && (
-        <div className="ed-zoomed" style={VARS} onClick={(e) => e.target === e.currentTarget && setZoom(false)}>
-          <div className="ed-zoomed-screen">
-            <Editor toast={setToastMsg} store={store} zoomed onZoom={() => setZoom(false)} onWin={winTo} />
-          </div>
-        </div>
-      )}
+      {zoom &&
+        createPortal(
+          <div className="ed-zoomed" style={VARS} onClick={(e) => e.target === e.currentTarget && setZoom(false)}>
+            <div className="ed-zoomed-screen">
+              <Editor toast={setToastMsg} store={store} zoomed onZoom={() => setZoom(false)} onWin={winTo} />
+            </div>
+          </div>,
+          document.body, // out of the section's stacking context, so it covers the floating disc and phone
+        )}
       {toastMsg && (
         <div
           role="status"
-          className="fixed left-1/2 -translate-x-1/2 bottom-24 z-[80] max-w-[calc(100vw-2rem)] text-center font-pixel text-xl px-5 py-2 rounded-full bg-white text-ink shadow-[0_10px_30px_rgba(140,50,80,0.3)] animate-pop-in"
+          className="fixed left-1/2 -translate-x-1/2 bottom-24 z-[80] w-max max-w-[calc(100vw-2rem)] text-center font-pixel text-lg sm:text-xl leading-snug px-5 py-2 rounded-2xl sm:rounded-full bg-white text-ink shadow-[0_10px_30px_rgba(140,50,80,0.3)] animate-pop-in"
         >
           {toastMsg}
         </div>
@@ -1432,7 +1493,7 @@ function SwanAbout() {
         {toastMsg && (
           <div
             role="status"
-            className="fixed left-1/2 -translate-x-1/2 bottom-24 z-[80] max-w-[calc(100vw-2rem)] text-center font-pixel text-xl px-5 py-2 rounded-full bg-white text-ink shadow-[0_10px_30px_rgba(140,50,80,0.3)] animate-pop-in"
+            className="fixed left-1/2 -translate-x-1/2 bottom-24 z-[80] w-max max-w-[calc(100vw-2rem)] text-center font-pixel text-lg sm:text-xl leading-snug px-5 py-2 rounded-2xl sm:rounded-full bg-white text-ink shadow-[0_10px_30px_rgba(140,50,80,0.3)] animate-pop-in"
           >
             {toastMsg}
           </div>

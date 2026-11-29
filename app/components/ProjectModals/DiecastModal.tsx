@@ -16,10 +16,10 @@ export const DiecastModal = ({ selectedProject }: { selectedProject: Project }) 
               )}
               <h3 className="text-4xl md:text-6xl tracking-tighter text-[#FF1E1E] font-sans font-black uppercase">Overview</h3>
               <p className="text-sm md:text-base leading-relaxed text-neutral-300 font-sans opacity-90">
-                A high-performance e-commerce platform built specifically for diecast collectors. Designed with F1 telemetry and automotive precision aesthetics, it manages the entire lifecycle of high-value exhibits — from a stock-aware "Vault" (cart) to real-time logistics tracking and automated PDF manifesto generation.
+                A live e-commerce store for diecast and scale-model collectors, launched officially in July 2026. It has grown to 100+ users and 2k+ visits a month, with a peak of 325 visitors in a single day. Beyond the shop itself, collectors get a "Vault" for their orders, a Collector ID card with rank badges, PDF certificates and order manifests, and live order tracking.
               </p>
               <p className="text-sm md:text-base leading-relaxed text-neutral-300 font-sans opacity-90">
-                Originally initiated as a technical build, this engagement evolved into a long-term equity partnership where I now serve as <strong>Technical Co-Founder & CTO</strong>. I architected the platform from the ground up — engineering an F1 telemetry aesthetic, a zero-trust stock-locked checkout with Razorpay, automated Shiprocket logistics tracking, and an automated technical manifesto PDF engine.
+                I first built it as the freelance lead developer, then joined as <strong>Co-Founder &amp; CTO</strong> in July 2026. I own the product, the tech roadmap and the infrastructure: a stock-checked checkout with Razorpay, Shiprocket shipping with automatic tracking numbers, push notifications, and the whole collector experience.
               </p>
               <div className="flex flex-wrap gap-4 mt-4">
                 <a href="https://www.thediecaststore.in" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-[#FF1E1E] text-white font-bold text-xs tracking-widest hover:bg-white hover:text-[#0A0A0A] transition-all duration-300 w-max">
@@ -35,9 +35,6 @@ export const DiecastModal = ({ selectedProject }: { selectedProject: Project }) 
                   {selectedProject.tech.map((t, idx) => (
                     <span key={idx} className="text-[10px] px-3 py-1.5 bg-white/5 border border-white/10 text-neutral-300 font-mono font-bold uppercase rounded-full">{t}</span>
                   ))}
-                  <span className="text-[10px] px-3 py-1.5 bg-white/5 border border-white/10 text-neutral-300 font-mono font-bold uppercase rounded-full">Prisma</span>
-                  <span className="text-[10px] px-3 py-1.5 bg-white/5 border border-white/10 text-neutral-300 font-mono font-bold uppercase rounded-full">Razorpay</span>
-                  <span className="text-[10px] px-3 py-1.5 bg-white/5 border border-white/10 text-neutral-300 font-mono font-bold uppercase rounded-full">Shiprocket</span>
                   <span className="text-[10px] px-3 py-1.5 bg-white/5 border border-white/10 text-neutral-300 font-mono font-bold uppercase rounded-full">Clerk Auth</span>
                 </div>
               </div>
@@ -111,14 +108,13 @@ export const DiecastModal = ({ selectedProject }: { selectedProject: Project }) 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             <div className="relative w-full aspect-square bg-neutral-950/80 border border-[#FF1E1E]/20 hover:border-[#FF1E1E]/60 rounded-2xl overflow-hidden flex flex-col justify-center items-center group transition-colors duration-500 shadow-2xl">
-              <img src={selectedProject.imageFallback} alt="Diecast Background" className="absolute inset-0 w-full h-full object-cover opacity-30 grayscale mix-blend-screen" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
               <div className="z-10 text-center flex flex-col items-center gap-4 p-8">
                   <div className="w-16 h-16 bg-[#FF1E1E]/10 rounded-full flex items-center justify-center border border-[#FF1E1E]/30">
                     <svg className="w-8 h-8 text-[#FF1E1E]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                   </div>
                   <h4 className="text-2xl font-sans font-black uppercase text-white">Precision Engineering</h4>
-                  <p className="text-sm text-neutral-400 font-sans">From the "Pit Wall" store toggle to defensive UI design — every detail is tuned for reliability and performance.</p>
+                  <p className="text-sm text-neutral-400 font-sans">Payments are verified on the server, stock is checked before checkout, and every order action checks who owns the order.</p>
               </div>
             </div>
 
@@ -127,19 +123,19 @@ export const DiecastModal = ({ selectedProject }: { selectedProject: Project }) 
                 <ul className="flex flex-col gap-6 text-sm md:text-base font-sans text-neutral-400">
                   <li className="flex gap-4 items-start">
                     <span className="mt-1.5 font-mono text-xs text-[#FF1E1E]">■</span>
-                    <span><strong>The Vault & Checkout:</strong> A stock-aware Collector Vault dashboard with real-time inventory locking, variant-level tracking, and a secure payment handshake.</span>
+                    <span><strong>Vault &amp; checkout:</strong> stock is checked on the server before the Razorpay payment starts, and payments are verified before an order is confirmed.</span>
                   </li>
                   <li className="flex gap-4 items-start">
                     <span className="mt-1.5 font-mono text-xs text-[#FF1E1E]">■</span>
-                    <span><strong>Delivery Telemetry:</strong> A visual "Race Track" progress bar for real-time order tracking (GRID_POSITION → PIT_LANE → ON_TRACK → CHECKERED_FLAG) synced with Shiprocket logistics.</span>
+                    <span><strong>Shipping &amp; tracking:</strong> orders go to Shiprocket automatically, tracking numbers are generated, and collectors follow their parcel from their order page.</span>
                   </li>
                   <li className="flex gap-4 items-start">
                     <span className="mt-1.5 font-mono text-xs text-[#FF1E1E]">■</span>
-                    <span><strong>Digital Collector Identity:</strong> Personalized F1-inspired identity cards, unlocking gamified achievements, and automated PDF generation for acquisition documents.</span>
+                    <span><strong>Collector progression:</strong> a Collector ID card, rank badges earned by completing a series, surprise-pack rewards, and PDF certificates and order manifests.</span>
                   </li>
                   <li className="flex gap-4 items-start">
                     <span className="mt-1.5 font-mono text-xs text-[#FF1E1E]">■</span>
-                    <span><strong>Custom Journal Editor:</strong> A bespoke text writer tailored for the cinematic "Journal" section, giving admins fine-grained control over storytelling aesthetics.</span>
+                    <span><strong>Journal &amp; push:</strong> a Journal section for stories about the cars, and an installable PWA with push notifications for drops and order updates.</span>
                   </li>
                 </ul>
               </div>

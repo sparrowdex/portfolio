@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { ProjectScreens } from './ProjectScreens';
 import { createPortal } from 'react-dom';
 import type { Project } from '../../types/project';
 import { retroAudio } from '../../utils/retroAudio';
@@ -88,7 +89,10 @@ export function ShowcaseWindow({
             </button>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-5 sm:px-10 pt-6">{children}</div>
+        <div className="max-w-6xl mx-auto px-5 sm:px-10 pt-6">
+          {project.screens && <ProjectScreens screens={project.screens} accent={accent} />}
+          {children}
+        </div>
       </Y2KWindow>
     </div>,
     document.body,

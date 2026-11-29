@@ -33,7 +33,7 @@
    "features",
    "core features"
   ],
-  "answer": "Which project are you curious about? 🤔\n\nSince I have multiple projects, please **include the project name** in your question! (e.g., *'What were the challenges in the **Photobooth** app?'* or *'What is the tech stack for **Armatrix**?'*)"
+  "answer": "Which project are you curious about? 🤔\n\nSince I have multiple projects, please **include the project name** in your question! (e.g., *'What were the challenges in the **Photobooth** app?'* or *'What is the tech stack for **Inner Voice**?'*)"
  },
  {
   "projectId": "general",
@@ -62,7 +62,7 @@
    "what do you know",
    "proficient"
   ],
-  "answer": "My primary skills include:\n- **Frontend & Animation**: Next.js, React.js, Three.js, React Three Fiber, Framer Motion, GSAP\n- **Backend & Cloud**: Node.js, Express, PostgreSQL, Prisma, Firebase\n- **Languages**: JavaScript/TypeScript, Python, SQL\n- **Design & Tools**: Canva, Git/GitHub, Postman"
+  "answer": "My primary skills include:\n- **Frontend & Animation**: Next.js, React, TypeScript, Three.js, React Three Fiber, GSAP, Tailwind CSS\n- **Backend & Data**: Node.js, PostgreSQL, Prisma, Firebase, MySQL\n- **AI & Integrations**: Google Gemini, Razorpay, Shiprocket, Clerk, Web Push\n- **Languages**: JavaScript/TypeScript, Python, SQL\n- **Tools**: Git/GitHub, Postman, Capacitor, Vite"
  },
  {
   "projectId": "general",
@@ -107,7 +107,7 @@
    "show me your work",
    "projects"
   ],
-  "answer": "So far, my portfolio includes:\n1. **Photobooth**: A creative browser-based retro photobooth with live pixel filters.\n2. **Inner Voice**: A mental health journaling platform with a dynamic browser layout engine.\n3. **SpiceVault**: A full-stack recipe discovery app with an ML recommendation engine.\n4. **Armatrix**: A sci-fi cinematic personnel directory with an interactive 3D robotic arm.\n5. **Diecast Store**: An elegant e-commerce platform for premium diecast car models.\n6. **Flowers for Beloved**: A boutique floral shop with complex recursive category mapping.\n7. **Timeless**: An interactive 3D winter memory box that responds to your breath through the microphone.\n\nYou can ask me deep-dive questions about the tech stack, challenges, or process for ANY of these projects!"
+  "answer": "So far, my portfolio includes:\n1. **Photobooth**: Pink Photobooth, a web and Android photobooth with strips, GIFs, video strips and face charms.\n2. **Inner Voice**: an emotional support app with an AI companion and a network of trusted friends.\n3. **The Diecast Store**: the live e-commerce store I co-founded and run as CTO.\n4. **Weld Seam Planner**: my Armatrix take-home, a browser tool to plan, simulate and export robot welds.\n5. **Flowers for Beloved**: procedural 3D bouquets that bloom when you breathe on them.\n6. **SpiceVault**: a recipe social network with an ML recommender.\n7. **Timeless**: a mic-reactive 3D snow globe that placed top 10 of 107 at a hackathon.\n8. **The Diecast Store CRM**: the sales tool I built for our team, with AI call notes.\n\nYou can ask me deep-dive questions about the tech stack, challenges, or process for ANY of these projects!"
  },
  {
   "projectId": "general",
@@ -135,7 +135,7 @@
    "what is photobooth",
    "what is it"
   ],
-  "answer": "The **Photobooth Web App** is a creative browser-based retro photobooth. It allows users to take single or multiple shots, create animated GIFs, apply layered filters, and design custom photo strips. It was built using React, Vite, Tailwind CSS, p5.js, and Capacitor!"
+  "answer": "**Pink Photobooth** started as my first proper project and keeps growing. You pick a layout (1, 3, 4 or 6 shots), pose with live face charms, then design the strip: 30+ filters you can layer, a frame studio, and text. Save it as a photo strip, a moving GIF, a video strip, or turn it into a postcard. It's also a signed Android app with in-app updates."
  },
  {
   "projectId": "photobooth",
@@ -150,7 +150,7 @@
    "website",
    "photobooth"
   ],
-  "answer": "**Name**: Photobooth Web App\n**Repo**: [GitHub](https://github.com/sparrowdex/photobooth-web.git)\n**Live Demo**: [Visit Site](https://pinkphotobooth.vercel.app/)"
+  "answer": "**Name**: Pink Photobooth\n**Repo**: [GitHub](https://github.com/sparrowdex/photobooth-web)\n**Live Demo**: [Visit Site](https://pinkphotobooth.vercel.app/)\n**Android**: an APK from the GitHub releases"
  },
  {
   "projectId": "photobooth",
@@ -163,7 +163,7 @@
    "description",
    "explain"
   ],
-  "answer": "A modern, feature-rich, and fully responsive web-based photobooth application that allows users to take single or multiple shots, create animated GIFs, apply layered filters, and design custom photo strips and letters."
+  "answer": "A pink photobooth for web and Android: snap a few shots with face charms, style the strip with filters and frames, and save it as a strip, GIF, video or postcard."
  },
  {
   "projectId": "photobooth",
@@ -193,7 +193,7 @@
    "what did you use",
    "photobooth"
   ],
-  "answer": "**Framework**: React 18 & Vite\n**Styling**: Tailwind CSS\n**Animation & Canvas**: p5.js, GSAP, html2canvas\n**Camera**: react-camera-pro, react-webcam\n**GIF**: gifshot, gifuct-js\n**Mobile**: Capacitor\n**Deployment**: Vercel"
+  "answer": "**Framework**: React & Vite\n**Styling**: Tailwind CSS\n**Face tracking**: MediaPipe (for live face charms)\n**Canvas & animation**: HTML5 Canvas, p5.js, GSAP, html2canvas\n**Camera**: react-webcam, react-camera-pro\n**GIF**: gifshot, gifuct-js\n**Mobile**: Capacitor (Android, with gallery saving and sharing)\n**Deployment**: Vercel"
  },
  {
   "projectId": "photobooth",
@@ -247,7 +247,7 @@
    "highlights",
    "core"
   ],
-  "answer": "1. **Multiple Photo Layouts**: Select from 1, 3, 4, or 6 shot layouts with design overlays.\n2. **GIF Creation & Stackable Filters**: Automatic animated GIFs with layerable image filters (e.g., Noir, Vintage).\n3. **Interactive Letter**: Draggable, resizable, and rotatable letter card overlay to type custom messages."
+  "answer": "1. **Face charms**: bunny ears, halos, sun hats and more that follow your face live, using MediaPipe.\n2. **Strip designer**: 30+ moods with layerable textures (VHS, Light Leak, Paper), plus a frame studio with templates, colours, charms and text.\n3. **Saving options**: photo strip, moving GIF, video strip, a clear-background GIF, or a postcard with a note on the back."
  },
  {
   "projectId": "photobooth",
@@ -546,7 +546,7 @@
    "what is it",
    "description"
   ],
-  "answer": "Co-founded and engineered from the ground up as Technical Co-Founder & CTO. A high-octane e-commerce platform built specifically for diecast collectors with F1 telemetry logistics, stock-locked checkout, and automated technical manifestos. Anyone looking to park a piece of motorsport history on their desk can order live at thediecaststore.in!"
+  "answer": "The Diecast Store is a live e-commerce store for diecast and scale-model collectors at thediecaststore.in. I built it from zero as the freelance lead developer and joined as **Co-Founder & CTO** in July 2026, when it launched officially. It has grown to **100+ users** and **2k+ visits a month**, with checkout through Razorpay, shipping through Shiprocket, and collector extras like rank badges, PDF certificates and live order tracking."
  },
  {
   "projectId": "diecast",
@@ -573,7 +573,7 @@
    "description",
    "explain"
   ],
-  "answer": "From trackside telemetry to production e-commerce — co-founded and architected as CTO. Ready to park a piece of motorsport history on your desk? Claim your build live at thediecaststore.in."
+  "answer": "A live store for scale-model collectors that I built from scratch and now run as co-founder & CTO. Come find a car for your desk at thediecaststore.in!"
  },
  {
   "projectId": "diecast",
@@ -611,7 +611,7 @@
    "nextjs",
    "what did you use"
   ],
-  "answer": "**Framework**: Next.js 16 (App Router)\n**Database**: Prisma with Neon (PostgreSQL serverless)\n**Authentication**: Clerk (RBAC for Admin/Collector roles)\n**Payments**: Razorpay (Mock/Production hybrid system)\n**Logistics**: Shiprocket (Mocked Service Layer)\n**Styling & UI**: Tailwind CSS v4, Framer Motion, @react-three/fiber & drei (for 3D elements)\n**Documents/Email**: @react-pdf/renderer (for Technical Manifestos), Resend (for emails)"
+  "answer": "**Framework**: Next.js 16 (App Router), React 19, TypeScript\n**Database**: Prisma with Neon (serverless PostgreSQL)\n**Authentication**: Clerk, with admin and collector roles\n**Payments**: Razorpay, verified on the server\n**Shipping**: Shiprocket, with automatic tracking numbers and webhooks\n**Styling & motion**: Tailwind CSS v4, Framer Motion, GSAP\n**Documents & email**: @react-pdf/renderer for certificates and manifests, Resend for emails\n**App**: installable PWA with Web Push"
  },
  {
   "projectId": "diecast",
@@ -663,7 +663,7 @@
    "highlights",
    "core"
   ],
-  "answer": "1. **The Vault & Checkout**: A stock-aware Collector Vault dashboard with real-time inventory locking, variant-level tracking, and a secure payment handshake.\n2. **Delivery Telemetry**: A visual 'Race Track' progress bar for real-time order tracking (GRID_POSITION → PIT_LANE → ON_TRACK → CHECKERED_FLAG) synced with Shiprocket logistics.\n3. **Digital Collector Identity & Gamification**: Personalized F1-inspired identity cards, unlocking gamified achievements, and automated PDF generation for acquisition documents."
+  "answer": "1. **Vault & checkout**: stock is checked on the server before the Razorpay payment starts, and payments are verified before an order is confirmed.\n2. **Shipping & tracking**: orders go to Shiprocket automatically, tracking numbers are generated, and collectors follow their parcel from their order page.\n3. **Collector progression**: a Collector ID card, rank badges for completing a series, surprise-pack rewards, and PDF certificates and order manifests."
  },
  {
   "projectId": "diecast",
@@ -730,7 +730,7 @@
    "users",
    "visitors"
   ],
-  "answer": "It's live at thediecaststore.in! It ships as an installable PWA with push notifications, has grown to **100+ users** with **~1.2k site visits a month**, and hit a peak of **325 visitors in a single day**."
+  "answer": "It's live at thediecaststore.in! It launched officially in **July 2026** as an installable PWA with push notifications, and has grown to **100+ users** with **2k+ site visits a month**, and hit a peak of **325 visitors in a single day**."
  },
  {
   "projectId": "diecast",
@@ -785,6 +785,155 @@
    "app"
   ],
   "answer": "Yes! The Diecast Store now ships as an installable **Progressive Web App (PWA)** with its own push-notification setup, so collectors can add it to their home screen like a native app and get notified straight from the store."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What is the Weld Seam Planner?",
+  "tags": [
+   "summary",
+   "overview",
+   "what",
+   "describe",
+   "about",
+   "tell me about"
+  ],
+  "answer": "It's a browser tool for planning robotic welds on CAD parts, built as my take-home assignment for **Armatrix**, who make snake-like robot arms that weld inside tanks and ship hulls. You load an STL part, find the seams, set the weld, watch a simulated torch carry out the job, and export a job file for the robot's controller."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What is the project name and its primary URL/Repo?",
+  "tags": [
+   "name",
+   "url",
+   "link",
+   "repo",
+   "github",
+   "live",
+   "demo"
+  ],
+  "answer": "- **Name:** Weld Seam Planner (Armatrix take-home)\n- **Live:** [armatrix-weld-seam-planner-gules.vercel.app](https://armatrix-weld-seam-planner-gules.vercel.app)"
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What is the one-sentence elevator pitch for this project?",
+  "tags": [
+   "pitch",
+   "elevator",
+   "short",
+   "sentence"
+  ],
+  "answer": "Load a CAD part, find its seams, tune the weld and simulate the torch, then hand the robot a job file it can run, all in the browser."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What was your role?",
+  "tags": [
+   "role",
+   "responsibility",
+   "did you do"
+  ],
+  "answer": "Solo developer: I designed and built the whole planner, from STL loading and seam detection to the 3D simulation and the export format."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What is the complete Tech Stack?",
+  "tags": [
+   "tech",
+   "stack",
+   "technologies",
+   "frameworks",
+   "libraries",
+   "tools",
+   "built with"
+  ],
+  "answer": "- **Framework:** Next.js + TypeScript\n- **3D:** Three.js (WebGL), with the animation in its own loop so the simulation stays smooth\n- **State:** Zustand, shared by the React panels and the 3D scene"
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What are the top 3 core features of the application?",
+  "tags": [
+   "features",
+   "core",
+   "main",
+   "top",
+   "functionality"
+  ],
+  "answer": "1. **Seam finding:** auto-detect the joints to weld on a part, or click two points to add one by hand.\n2. **Weld settings per seam:** MIG, TIG or laser, speed, current, voltage, wire feed and torch angles, plus an optimised weld order.\n3. **Torch simulation and export:** the torch approaches, welds and retracts on every seam, and the plan exports as a JSON job file."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "How did you build this?",
+  "tags": [
+   "how",
+   "build",
+   "development",
+   "process",
+   "architecture"
+  ],
+  "answer": "Three.js draws the part, seams and torch, running in its own animation loop separate from React. The side panels are React, and both read and update one Zustand store. Every seam gets an approach point and a retract point along the torch's direction, so the torch moves straight in and out instead of sliding across the part."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "Why did you build this?",
+  "tags": [
+   "why",
+   "purpose",
+   "reason",
+   "motivation",
+   "goal"
+  ],
+  "answer": "It was a take-home assignment for Armatrix. Before a robot can weld a part, someone has to find the seams, aim the torch, choose the settings, order the welds and give the controller a precise job file, and the brief was to do that in one place."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What was the final impact or result?",
+  "tags": [
+   "impact",
+   "result",
+   "outcome",
+   "success",
+   "final"
+  ],
+  "answer": "A working planner that's live in the browser with nothing to install: it loads parts, finds seams, simulates the welds with a cycle-time estimate and a reach check, and exports the job."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "If you could go back and rebuild it from scratch, what would you do differently?",
+  "tags": [
+   "rebuild",
+   "differently",
+   "hindsight",
+   "improve",
+   "change",
+   "next steps",
+   "future"
+  ],
+  "answer": "I kept the submission to exactly what the brief asked, so saving and persistence were left out on purpose. Next steps would be accounts and saved projects, a job history so every robot run traces back to its plan, arm-aware reach and collision checks, and sending jobs straight to the robot (for example over ROS 2)."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What was the most difficult technical challenge you faced?",
+  "tags": [
+   "challenge",
+   "difficult",
+   "hardest",
+   "hardest part",
+   "problem",
+   "obstacle",
+   "issue"
+  ],
+  "answer": "Welding itself. I didn't know much about it going in, and it showed: the three benchmark parts loaded in the planner came out a bit faulty, with pieces stacked on top of each other, early auto-detected seams cut straight through the bracket's gusset ribs, and the torch came straight down instead of at the joint's angle. The design side was well thought out, but technically it fell short of what a real welding cell needs."
+ },
+ {
+  "projectId": "weldplanner",
+  "question": "What was the biggest lesson you learned from this project?",
+  "tags": [
+   "lesson",
+   "learned",
+   "takeaway",
+   "advice"
+  ],
+  "answer": "Foresight. Working in a completely different field showed me what I need to work on, not just what I'm already good at. Now I try to learn the domain properly before I build, so the technical side is as strong as the design."
  },
  {
   "projectId": "flowers",
@@ -1192,204 +1341,6 @@
   "answer": "The application uses a warm, culinary-inspired theme:\n- **Primary Brand (Orange):** `#ff6600`\n- **Secondary Brand (Lighter Orange):** `#ff8533`\n- **Accent (Rosy Brown for Headings):** `#bc8f8e`\n- **Highlight (Golden Yellow for Stars):** `#f5a623`\n- **Success/Easy Level:** `#28a745` (Text) / `#e4f8e9` (Bg)\n- **Warning/Medium Level:** `#f57c00` (Text) / `#fff8e1` (Bg)\n- **Danger/Hard Level:** `#d90429` (Text) / `#fde2e4` (Bg)\n- **Light Backgrounds:** `#f9f9f9`, `#f0f0f0`\n- **Text Defaults:** `#444444`, `#555555`"
  },
  {
-  "projectId": "armatrix",
-  "question": "What is Armatrix?",
-  "tags": [
-   "summary",
-   "overview",
-   "what",
-   "describe",
-   "about"
-  ],
-  "answer": "Armatrix is a dynamic, cinematic personnel directory and management interface. It merges full-stack engineering with procedural 3D graphics and fluid motion design to create a highly immersive, sci-fi-inspired user experience."
- },
- {
-  "projectId": "armatrix",
-  "question": "What is the project name and its primary URL/Repo?",
-  "tags": [
-   "name",
-   "url",
-   "link",
-   "repo",
-   "github",
-   "live",
-   "demo"
-  ],
-  "answer": "- **Name:** Armatrix\n- **Frontend Live:** [https://armatrix-team-page-delta.vercel.app](https://armatrix-team-page-delta.vercel.app)\n- **Backend API:** [https://huggingface.co/spaces/sparrowdex/armatrix-backend](https://huggingface.co/spaces/sparrowdex/armatrix-backend)"
- },
- {
-  "projectId": "armatrix",
-  "question": "What is the one-sentence elevator pitch for this project?",
-  "tags": [
-   "pitch",
-   "elevator",
-   "short",
-   "sentence"
-  ],
-  "answer": "\"Experience the intersection of high-fidelity 3D interaction and robust backend architecture with Armatrix's cinematic personnel directory.\""
- },
- {
-  "projectId": "armatrix",
-  "question": "What was your role?",
-  "tags": [
-   "role",
-   "responsibility",
-   "did you do"
-  ],
-  "answer": "I was the Architect and Solo Developer (Creative Developer)."
- },
- {
-  "projectId": "armatrix",
-  "question": "What is the complete Tech Stack?",
-  "tags": [
-   "tech",
-   "stack",
-   "technologies",
-   "frameworks",
-   "libraries",
-   "tools",
-   "built with"
-  ],
-  "answer": "- **Frontend:** Next.js 16, React 19, Tailwind CSS\n- **Animation:** Framer Motion, GSAP\n- **3D Graphics:** Three.js, React Three Fiber, `@react-three/drei`\n- **Backend:** Python 3.12, FastAPI, Pydantic\n- **Deployment:** Vercel (Frontend), Hugging Face Spaces (Backend API)"
- },
- {
-  "projectId": "armatrix",
-  "question": "What is the Aesthetics & Color Palette?",
-  "tags": [
-   "colors",
-   "palette",
-   "theme",
-   "design",
-   "ui",
-   "styling",
-   "aesthetics"
-  ],
-  "answer": "- **Primary Accent (Neon Matrix/Cyberpunk):** `#d4ff32` (A vibrant, neon yellow-green used for selections, active states, glowing terminal text, and primary buttons).\n- **Deep Backgrounds (Void/Space):** `#030303`, `#0a0a0a`, and `black` (Used for the vast, empty background emphasizing the 3D depth).\n- **Neutral Text & Borders (Muted Tech):** `zinc-400`, `zinc-500`, and varying opacities of white (e.g., `white/5`, `white/20`) for subtle glassmorphism, borders, and secondary text.\n- **Vibe:** High-contrast, futuristic, and heavily terminal-inspired with a cinematic gloss."
- },
- {
-  "projectId": "armatrix",
-  "question": "How did you build this?",
-  "tags": [
-   "how",
-   "build",
-   "development",
-   "process",
-   "architecture"
-  ],
-  "answer": "I developed the frontend using Next.js, integrating complex 3D components via React Three Fiber to build a procedural, slithering robotic arm that scales dynamically based on viewport dimensions. For the UI, I crafted mechanical shutter cards and kinetic layout transitions using Framer Motion. Simultaneously, I built a lightweight, containerized FastAPI backend to handle real-time CRUD operations, ensuring the frontend's 3D state syncs seamlessly with the underlying data."
- },
- {
-  "projectId": "armatrix",
-  "question": "Why did you build this?",
-  "tags": [
-   "why",
-   "purpose",
-   "reason",
-   "motivation",
-   "goal"
-  ],
-  "answer": "This project was originally built as a technical qualification assignment for an internship at Armatrix, where the specific task was to design and build a new 'Team Page' for their existing website. My goal was to push the boundaries of standard web interfaces by exploring the intersection of art and engineering. The resulting prototype was cited by the Armatrix team as one of the most creative submissions they had received."
- },
- {
-  "projectId": "armatrix",
-  "question": "Who is the target audience or user base?",
-  "tags": [
-   "audience",
-   "users",
-   "target",
-   "who",
-   "for whom"
-  ],
-  "answer": "Organizations seeking an ultra-premium, gamified, and highly immersive directory to showcase their elite teams, or agencies looking for state-of-the-art interactive web experiences."
- },
- {
-  "projectId": "armatrix",
-  "question": "What are the top 3 core features of the application?",
-  "tags": [
-   "features",
-   "core",
-   "main",
-   "top",
-   "functionality"
-  ],
-  "answer": "1. **Cinematic 3D Interaction Engine:** A procedural, endlessly slithering robotic arm built with React Three Fiber that adapts to screen sizes and maintains a persistent background orbit.\n2. **Kinetic Interface & Mechanical Shutter Cards:** Framer Motion-driven mechanical iris reveals that seamlessly morph personnel cards from a fanned carousel into detailed \"Decryption View\" overlays.\n3. **Live Admin Uplink:** A secure CRUD admin panel connected to a FastAPI backend that instantly synchronizes personnel record changes to the 3D frontend interface."
- },
- {
-  "projectId": "armatrix",
-  "question": "What was the most difficult technical challenge you faced?",
-  "tags": [
-   "challenge",
-   "difficult",
-   "hardest",
-   "problem",
-   "obstacle",
-   "issue"
-  ],
-  "answer": "Synchronizing complex 2D DOM animations with 3D WebGL rendering without breaking visual continuity. Specifically, calculating the exact span of a user's viewport to procedurally rig a perfectly arched 3D ring, and maintaining layout morphing persistence as cards fly out of a carousel while the heavy 3D arm continues its orbit behind them."
- },
- {
-  "projectId": "armatrix",
-  "question": "How exactly did you solve that challenge?",
-  "tags": [
-   "solve",
-   "solution",
-   "overcome",
-   "fix",
-   "resolution",
-   "how did you solve"
-  ],
-  "answer": "Instead of using static 3D models, I implemented mathematical 3D rigging and recursive scaling logic so the geometry responds perfectly to any screen width. For the UI, I meticulously utilized Framer Motion’s `layoutId` across the varied React states, ensuring that as a card transitions from the dynamic carousel into the expanded decryption view, the browser interpolates the position smoothly, keeping the multi-depth cinematic experience intact."
- },
- {
-  "projectId": "armatrix",
-  "question": "Are there any unique architectural decisions or design patterns you are proud of?",
-  "tags": [
-   "architecture",
-   "design pattern",
-   "proud",
-   "unique",
-   "decision",
-   "pattern"
-  ],
-  "answer": "I am particularly proud of the recursive kinematics used for the robotic arm. The arm dynamically \"shoots out\" onto the screen upon load using recursive, segment-by-segment scaling, which creates a physical, hierarchical growth effect rather than a cheap fade-in. Additionally, decoupling the FastAPI backend and deploying it via Docker on Hugging Face Spaces provided an interesting, isolated microservice architecture for the Next.js client."
- },
- {
-  "projectId": "armatrix",
-  "question": "What was the final impact or result?",
-  "tags": [
-   "impact",
-   "result",
-   "outcome",
-   "success",
-   "final"
-  ],
-  "answer": "The prototype successfully demonstrated advanced capabilities in React Three Fiber and Framer Motion orchestration, turning a standard directory into a sci-fi video game interface. More importantly, while I was ultimately unable to join the team due to availability constraints, the impact of my submission was undeniable: shortly after I presented this concept, the Armatrix team pivoted their own official site to incorporate 3D elements. This validated that my initial architectural and design intuition was highly effective and industry-leading."
- },
- {
-  "projectId": "armatrix",
-  "question": "If you could go back and rebuild it from scratch, what would you do differently?",
-  "tags": [
-   "rebuild",
-   "differently",
-   "hindsight",
-   "improve",
-   "change",
-   "planning"
-  ],
-  "answer": "While the in-memory database on FastAPI allowed for rapid iteration, I would implement a persistent database layer (like PostgreSQL via Supabase) to ensure data durability across server restarts. I might also explore offloading some of the heavier 3D calculations to Web Workers to further optimize performance on lower-end devices."
- },
- {
-  "projectId": "armatrix",
-  "question": "What was the biggest lesson you learned from this project?",
-  "tags": [
-   "lesson",
-   "learned",
-   "takeaway",
-   "advice"
-  ],
-  "answer": "Mastering the precise orchestration required to blend complex 3D WebGL canvases with heavy 2D DOM animations, proving that high-fidelity, cinematic web experiences can be performant and fully responsive if engineered with strict mathematical logic and layout persistence."
- },
- {
   "projectId": "timeless",
   "question": "Summary of Timeless",
   "tags": [
@@ -1564,5 +1515,120 @@
    "advice"
   ],
   "answer": "I learned the critical importance of user interaction patterns when dealing with browser hardware APIs. Browsers require explicit user gestures before initializing an `AudioContext` or playing media, so designing a smooth 'Microphone Permission' and 'Intro' flow is just as important as the 3D graphics."
+ },
+ {
+  "projectId": "crm",
+  "question": "Summary of The Diecast Store CRM",
+  "tags": [
+   "summary",
+   "about",
+   "tell me about",
+   "what is it",
+   "overview",
+   "crm"
+  ],
+  "answer": "It's the sales side of The Diecast Store: a CRM I built for our team, mostly for corporate gifting and bulk orders. Deals move through a pipeline, follow-ups schedule themselves, and reps can record a call and get AI-written notes, even when the call mixes Hindi and English."
+ },
+ {
+  "projectId": "crm",
+  "question": "Can I see the CRM?",
+  "tags": [
+   "link",
+   "url",
+   "demo",
+   "live",
+   "see",
+   "screenshots",
+   "repo",
+   "github"
+  ],
+  "answer": "It's a live internal tool for our business, so there's no public link and its screens stay private. Happy to talk through how it works though!"
+ },
+ {
+  "projectId": "crm",
+  "question": "What is the complete Tech Stack?",
+  "tags": [
+   "tech stack",
+   "tools",
+   "framework",
+   "technologies",
+   "built with",
+   "stack"
+  ],
+  "answer": "- **Framework:** Next.js 16 + TypeScript\n- **Database:** Neon (serverless PostgreSQL) with Prisma ORM\n- **Auth:** Clerk, with roles for admins, managers and reps\n- **AI:** Google Gemini for call transcription, summaries and email drafts\n- **App:** installable PWA with Web Push reminders"
+ },
+ {
+  "projectId": "crm",
+  "question": "What are the top 3 core features of the application?",
+  "tags": [
+   "features",
+   "capabilities",
+   "what can it do",
+   "highlights",
+   "core"
+  ],
+  "answer": "1. **Deal pipeline** on a board or a list, with easy reassigning of leads between reps.\n2. **AI call notes:** record a call and Gemini writes the summary and a follow-up email draft, in Hindi, English or Hinglish.\n3. **Made for the whole team:** Professional and Simple wording, time zone settings, and importing leads straight from Excel or CSV sheets."
+ },
+ {
+  "projectId": "crm",
+  "question": "Why did you build this?",
+  "tags": [
+   "why",
+   "reason",
+   "motivation",
+   "goal",
+   "purpose"
+  ],
+  "answer": "The store's B2B side (corporate gifting and bulk orders) needed a proper place to track deals and follow-ups, so I built one for our sales team."
+ },
+ {
+  "projectId": "crm",
+  "question": "What was the most difficult technical challenge you faced?",
+  "tags": [
+   "challenge",
+   "difficult",
+   "hardest",
+   "hardest part",
+   "problem",
+   "obstacle",
+   "issue"
+  ],
+  "answer": "Making it work well on iPhones. Some of our team use iPhones, but I'm an Android girl, so I can't test iOS-specific things myself yet. The installable app, push reminders and layouts all had to work on iOS without me having one to try them on."
+ },
+ {
+  "projectId": "crm",
+  "question": "Who is the target audience or user base?",
+  "tags": [
+   "audience",
+   "users",
+   "who uses",
+   "target",
+   "for whom"
+  ],
+  "answer": "Our own sales team, and not everyone on it is technical. So the whole app has two wording settings: **Professional**, with standard sales terms, and **Simple**, in everyday language, so people can start simple and grow into the professional version over time. There's also a plain-language \"How do I…\" guide."
+ },
+ {
+  "projectId": "crm",
+  "question": "What was the biggest lesson you learned from this project?",
+  "tags": [
+   "lesson",
+   "learned",
+   "takeaway",
+   "advice"
+  ],
+  "answer": "Build for the people who'll actually use it. That meant planning for phones I don't own, and instead of dumbing the wording down, giving it a Simple and a Professional setting so less technical teammates can start easy and learn the full version as they go."
+ },
+ {
+  "projectId": "crm",
+  "question": "What was your role?",
+  "tags": [
+   "role",
+   "who built",
+   "team",
+   "part",
+   "contribution",
+   "responsibility"
+  ],
+  "answer": "I designed and built it on my own as The Diecast Store's CTO, for our sales team to use day to day."
  }
 ]

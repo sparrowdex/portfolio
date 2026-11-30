@@ -1350,7 +1350,7 @@
    "pitch",
    "description"
   ],
-  "answer": "\"Timeless: The Digital Snow Globe\" is an interactive 3D web experience built with React and Three.js. It takes users on a nostalgic journey through three distinct holiday eras—Past, Present, and Future. Featuring dynamic visuals, ElevenLabs AI-generated narration, and Web Audio API integration, the project allows users to physically blow into their microphone to swirl the digital snow inside the globe."
+  "answer": "**Timeless: The Digital Snow Globe** is a Christmas Carol in glass: a 3D snow globe you blow into your mic to make it snow (or tap \"Let it Snow\"). You time-travel through the Past, Present and Future, each with its own scenery inside the globe and its own AI-voiced spirit narrating. It placed **top 10 of 107** at the Girls Leading Tech hackathon after being built in 4 hours, and I've since rebuilt the globes and scenery and made it much lighter to load."
  },
  {
   "projectId": "timeless",
@@ -1438,7 +1438,7 @@
    "functionality",
    "highlight"
   ],
-  "answer": "1. **Interactive Snow Control:** Uses the Web Audio API to detect microphone input, allowing users to physically blow into their device to create a blizzard inside the globe.\n2. **Time Travel Eras:** The experience dynamically shifts between three distinct eras (1920s Sepia, 2024 Vibrant, 2099 Neon), updating the lighting, shaders, background music, and narration.\n3. **Immersive AI Audio:** Features three unique narrators (Father Christmas, modern Santa, and futuristic Mrs. Claus) generated via ElevenLabs AI, synchronized with background soundscapes."
+  "answer": "1. **Blow to make it snow:** the microphone drives the snow in the globe, and there's a \"Let it Snow\" button if you'd rather not use a mic.\n2. **Time travel:** jump between a sepia Past, a festive Present and a neon Future, each with its own scene.\n3. **Three spirits:** each era has its own AI-voiced narrator (made with ElevenLabs), like the ghosts in A Christmas Carol."
  },
  {
   "projectId": "timeless",

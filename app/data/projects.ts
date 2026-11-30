@@ -3,6 +3,8 @@ import type { Project } from '../types/project';
 export const PROJECTS_DATA: Project[] = [
   {
     id: 1,
+    role: 'Solo developer & designer',
+    result: 'My first proper project, grown into a web app and a signed Android app with in-app updates.',
     pitch: 'Web + Android photobooth: strips, GIFs, video strips and face charms',
     links: [
       { kind: 'live', label: 'pinkphotobooth.vercel.app', href: 'https://pinkphotobooth.vercel.app' },
@@ -32,6 +34,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 2,
+    role: 'Solo full-stack developer & product architect',
+    result: "Live and still growing: I'm scaling it carefully before a full release, because safety comes first.",
     pitch: 'Emotional support app: an AI companion plus trusted friends',
     links: [
       { kind: 'live', label: 'theinnervoice.vercel.app', href: 'https://theinnervoice.vercel.app' },
@@ -56,13 +60,15 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 3,
+    role: 'Co-Founder & CTO (previously freelance lead developer)',
+    result: 'Launched July 2026 · 100+ users · 2k+ visits a month · peak of 325 visitors in a day.',
     pitch: 'Live e-commerce PWA I co-founded and run as CTO',
     links: [
       { kind: 'live', label: 'thediecaststore.in', href: 'https://www.thediecaststore.in' },
     ],
     title: 'The Diecast Store',
     subtitle: 'Co-Founder & CTO | Diecast Car E-Commerce',
-    desc: 'From trackside telemetry to production e-commerce — co-founded and architected as CTO. Live scale-model vault at thediecaststore.in.',
+    desc: 'A live online store for diecast and scale-model collectors at thediecaststore.in, with payments, shipping, order tracking and collector rewards.',
     longDesc:
       'An e-commerce store and collector platform for scale-model fans, launched officially in July 2026. I built it from zero as the freelance lead developer and now run it as co-founder & CTO. Collectors earn rank badges and surprise packs as they complete a series, and get PDF certificates and order manifests.',
     colors: ['#ef4444', '#dc2626', '#0a0a0a'],
@@ -81,6 +87,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 4,
+    role: 'Solo developer (take-home assignment for Armatrix)',
+    result: 'A working planner, live in the browser; persistence and robot hand-off are the planned next steps.',
     pitch: 'Plan, simulate and export robot welds on any CAD part',
     links: [
       { kind: 'live', label: 'armatrix-weld-seam-planner-gules.vercel.app', href: 'https://armatrix-weld-seam-planner-gules.vercel.app' },
@@ -107,6 +115,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 5,
+    role: 'Solo developer & creative coder',
+    result: 'Gifted to friends on their birthdays, and my big step into WebGL and React Three Fiber.',
     pitch: 'Procedural 3D bouquets that bloom when you breathe',
     links: [
       { kind: 'live', label: 'flowers-two-pi.vercel.app', href: 'https://flowers-two-pi.vercel.app' },
@@ -131,6 +141,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 6,
+    role: 'Lead UI designer & frontend developer',
+    result: 'Launched on Vercel with the ML recommender hosted on Hugging Face.',
     pitch: 'Recipe social network with an ML recommender',
     links: [
       { kind: 'live', label: 'spice-vault.vercel.app', href: 'https://spice-vault.vercel.app' },
@@ -155,6 +167,8 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     id: 7,
+    role: 'Creative web developer',
+    result: 'Top 10 of 107 at the Girls Leading Tech hackathon, built in 4 hours, and since rebuilt with better globes and scenery.',
     pitch: 'Mic-reactive 3D snow globe, top 10 of 107',
     links: [
       { kind: 'live', label: 'ghostsofchristmas.vercel.app', href: 'https://ghostsofchristmas.vercel.app' },
@@ -162,20 +176,29 @@ export const PROJECTS_DATA: Project[] = [
     ],
     title: 'Timeless: Digital Snow Globe',
     subtitle: 'Hackathon Top 10 Winner',
-    desc: 'An interactive 3D winter memory box that responds to your breath through the microphone.',
+    desc: 'A 3D snow globe you blow on to make it snow, travelling through the Past, Present and Future of Christmas.',
     longDesc:
-      'A 3D snow globe you blow on to make it snow. Time-travel between 1920s sepia, 2024 and 2099 neon, each era narrated by its own AI voice spirit, and the whole scene is drawn through a retro pixel-art shader. Built in a 4-hour hackathon, where it placed top 10 of 107.',
+      'A Christmas Carol in glass: a 3D snow globe you blow into your mic to make it snow, or tap "Let it Snow". Time-travel between the Past, Present and Future, each with its own scenery inside the globe and its own AI-voiced spirit as narrator. It started as a 4-hour hackathon entry that placed top 10 of 107, and I have since rebuilt the globes and scenery and made it much lighter to load.',
     colors: ['#38bdf8', '#4ade80', '#ef4444'],
     colorLabels: ['Snow Blue', 'Pine Green', 'Holiday Red'],
     tech: ['React Three Fiber', 'Web Audio API', 'ElevenLabs AI', 'Vite'],
-    features: ['Blow into the mic to make it snow', 'Three eras: 1920s, 2024, 2099', 'AI voice narration per era', 'Retro pixel-art shader'],
+    features: ['Blow into the mic to make it snow', 'Past, Present & Future scenes', 'AI-voiced spirit for each era', 'Works without a mic too'],
     featuredHighlight: 'Custom Web Audio API abstraction hook seamlessly controlling 3D particle wind physics.',
     imageFallback: '/images/christmas-spirit/globe.webp',
     logo: '/images/christmas-spirit/globe.webp',
+    screens: [
+      { src: '/images/christmas-spirit/screen-title.webp', alt: 'Timeless Snow Globe title card: three spirits, three Christmases, one globe', device: 'desktop', caption: 'The title card: a Christmas Carol in glass.' },
+      { src: '/images/christmas-spirit/era-past.webp', alt: 'The snow globe in the Past era, in warm sepia', device: 'desktop', caption: 'Past' },
+      { src: '/images/christmas-spirit/era-present.webp', alt: 'The snow globe in the Present era, with a lit tree', device: 'desktop', caption: 'Present' },
+      { src: '/images/christmas-spirit/era-future.webp', alt: 'The snow globe in the Future era, in neon green and violet', device: 'desktop', caption: 'Future' },
+      { src: '/images/christmas-spirit/screen-mobile.webp', alt: 'The snow globe on a phone, with a tree and cottage inside', device: 'phone', caption: 'On a phone' },
+    ],
     specialBadge: 'Top 10 Winner',
   },
   {
     id: 8,
+    role: "Designer & sole developer, as the store's CTO",
+    result: 'Used day to day by our sales team.',
     pitch: 'Sales CRM for the store, with Hindi/English call notes by AI',
     links: [],
     title: 'The Diecast Store CRM',

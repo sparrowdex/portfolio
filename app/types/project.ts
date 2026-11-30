@@ -32,6 +32,10 @@ export interface Project {
   logoBg?: string;
   /** Live site / repo / download links shown in the liner notes. */
   links?: ProjectLink[];
+  /** What I did on it, in a few words (shown in the showcase's at-a-glance card). */
+  role?: string;
+  /** The outcome a recruiter should know: users, awards, status. */
+  result?: string;
   /** Screenshots of the live project (desktop and phone). */
   screens?: ProjectScreen[];
 }

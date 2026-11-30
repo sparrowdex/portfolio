@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef } from 'react';
 import { ProjectScreens } from './ProjectScreens';
+import { ProjectGlance } from './ProjectGlance';
+import { ShowcaseEngraving } from './ShowcaseEngraving';
 import { createPortal } from 'react-dom';
 import type { Project } from '../../types/project';
 import { retroAudio } from '../../utils/retroAudio';
@@ -89,7 +91,9 @@ export function ShowcaseWindow({
             </button>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-5 sm:px-10 pt-6">
+        <ShowcaseEngraving id={project.id} accent={accent} />
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-10 pt-6">
+          <ProjectGlance project={project} accent={accent} />
           {project.screens && <ProjectScreens screens={project.screens} accent={accent} />}
           {children}
         </div>
